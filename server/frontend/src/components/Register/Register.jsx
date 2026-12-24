@@ -25,6 +25,7 @@ const Register = () => {
         let register_url = window.location.origin + "/djangoapp/register";
 
         // Send POST request to register endpoint
+        console.log("registering...")
         const res = await fetch(register_url, {
             method: "POST",
             headers: {
@@ -38,16 +39,16 @@ const Register = () => {
                 "email": email
             }),
         });
-
+        console.log(res)
         const json = await res.json();
         if (json.status) {
             // Save username in session and reload home
             sessionStorage.setItem('username', json.userName);
             window.location.href = window.location.origin;
         }
-        else if (json.error === "Already Registered") {
-            alert("The user with same username is already registered");
-            window.location.href = window.location.origin;
+        else if (json.error === "Already Registered" || json.status !== 200) {
+            alert("The user with same username or email is already registered");
+            // window.location.href = window.location.origin;
         }
     };
 

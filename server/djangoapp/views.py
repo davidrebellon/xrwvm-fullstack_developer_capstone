@@ -76,21 +76,17 @@ def registration(request):
         # if email doesn't exist, will enter here
         logger.debug(f"{email} is a new user")
     
-    if not username_exists and not email_exists:
+    if (not username_exists) and (not email_exists):
         # create new user
-        user = User.objects.create_user(username=username, first_name=first_name, last_name=last_name,password=password, email=email)
+        user = User.objects.create_user(username=username, first_name=firstname, last_name=lastname,password=password, email=email)
 
         # login new user
         login(request, user)
         data = {"userName": username, "status": "Authenticated"}
         return JsonResponse(data)
     else:
-        data = {
-            "userName": username,
-            "email": email,
-            "error": f"{'Username: '+username+' already in use. ' if username_exists else ''}{'Email: '+email+' already in use' if email_exists else ''}"
-            }
-        return JsonResponse(data)
+        data = {"userName": username, "email": email, "error": f"Already Registered"}
+        return JsonResponse(data, status=400)
 
 # # Update the `get_dealerships` view to render the index page with
 # a list of dealerships
